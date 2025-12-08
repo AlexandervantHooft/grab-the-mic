@@ -5,8 +5,8 @@ const fs = require('fs');
 const app = express();
 const PORT = 3000;
 
-// const txtFile = 'lyric_words.txt';
-const txtFile = 'test_file.txt';
+const txtFile = 'lyric_250_unique_words.txt';
+// const txtFile = 'test_file.txt';
 
 // Serve static files from the "public" directory
 app.use(express.static(path.join(__dirname, 'public')));

@@ -5,14 +5,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grab the Mic</title>
-  <script>  
+  <script>
     async function fetchRandomWord() {
       try {
-        const response = await fetch('api/random-word');
+        const response = await fetch('/api/random-word');
         const data = await response.json();
-        document.getElementById('random-word').textContent = data.word;
+
+        if (data.word) {
+          // If a word is returned, display it
+          document.getElementById('random-word').textContent = data.word;
+        } else if (data.message) {
+          // If a message is returned, display the message
+          document.getElementById('random-word').textContent = data.message;
+        }
       } catch (error) {
         console.error('Error fetching random word:', error);
+        document.getElementById('random-word').textContent = 'Error fetching word!';
       }
     }
   </script>
