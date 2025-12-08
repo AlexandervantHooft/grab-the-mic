@@ -16,6 +16,11 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+// Serve the iPad page
+app.get('/ipad', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'ipad.html'));
+});
+
 // Keep track of used words
 let usedWords = new Set();
 
