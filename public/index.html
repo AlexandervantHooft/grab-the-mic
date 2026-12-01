@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grab the Mic</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    button {
+      font-size: 2.5rem;
+      width: 500px;
+      height: 350px;
+      border: none;
+      border-radius: 20px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      text-align: center;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .upside-down {
+      font-size: 3rem;
+      color: white;
+      transform: rotate(180deg);
+      margin: 0;
+      letter-spacing: 5px; /* Add spacing between letters */
+      text-transform: uppercase; /* Make text all caps */
+    }
+
+    .regular {
+      font-size: 3rem;
+      color: white;
+      margin: 0;
+      letter-spacing: 5px; /* Add spacing between letters */
+      text-transform: uppercase; /* Make text all caps */
+    }
+  </style>
+  <script>
+    async function fetchRandomWord() {
+      try {
+        const response = await fetch('/api/random-word');
+        const data = await response.json();
+
+        if (data.word) {
+          // Update both the regular and upside-down text inside the button
+          document.getElementById('upside-down-word').textContent = data.word;
+          document.getElementById('regular-word').textContent = data.word;
+        } else if (data.message) {
+          // Update both the regular and upside-down text with the message
+          document.getElementById('upside-down-word').textContent = data.message;
+          document.getElementById('regular-word').textContent = data.message;
+        }
+      } catch (error) {
+        console.error('Error fetching random word:', error);
+        document.getElementById('upside-down-word').textContent = 'Error fetching word!';
+        document.getElementById('regular-word').textContent = 'Error fetching word!';
+      }
+    }
+  </script>
+</head>
+<body>
+  <button id="word-button" onclick="fetchRandomWord()">
+    <div id="upside-down-word" class="upside-down">Click to Get a Word</div>
+    <div id="regular-word" class="regular">Click to Get a Word</div>
+  </button>
+</body>
+</html>

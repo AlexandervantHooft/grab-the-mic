@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grab the Mic - iPad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    button {
+      font-size: 3rem; /* Default font size */
+      width: 900px; /* Increased width */
+      height: 500px;
+      border: none;
+      border-radius: 20px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: grid;
+      grid-template-areas:
+        "left upside-down right"
+        "left regular right";
+      grid-template-columns: 1fr 2fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      align-items: center;
+      justify-items: center;
+      text-align: center;
+      overflow: hidden; /* Prevent text from overflowing */
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .upside-down,
+    .regular,
+    .left,
+    .right {
+      font-size: 3rem; /* Default font size */
+      color: white;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      overflow-wrap: break-word; /* Allow breaking long words */
+      word-wrap: break-word; /* Ensure long words wrap */
+      text-align: center;
+    }
+
+    .upside-down {
+      transform: rotate(180deg);
+      grid-area: upside-down;
+    }
+
+    .regular {
+      grid-area: regular;
+    }
+
+    .left {
+      transform: rotate(90deg);
+      grid-area: left;
+    }
+
+    .right {
+      transform: rotate(-90deg);
+      grid-area: right;
+    }
+  </style>
+  <script>
+    async function fetchRandomWord() {
+      try {
+        const response = await fetch('/api/random-word');
+        const data = await response.json();
+
+        if (data.word) {
+          document.getElementById('upside-down-word').textContent = data.word;
+          document.getElementById('regular-word').textContent = data.word;
+          document.getElementById('left-word').textContent = data.word;
+          document.getElementById('right-word').textContent = data.word;
+        } else if (data.message) {
+          document.getElementById('upside-down-word').textContent = data.message;
+          document.getElementById('regular-word').textContent = data.message;
+          document.getElementById('left-word').textContent = data.message;
+          document.getElementById('right-word').textContent = data.message;
+        }
+      } catch (error) {
+        console.error('Error fetching random word:', error);
+        document.getElementById('upside-down-word').textContent = 'Error fetching word!';
+        document.getElementById('regular-word').textContent = 'Error fetching word!';
+        document.getElementById('left-word').textContent = 'Error fetching word!';
+        document.getElementById('right-word').textContent = 'Error fetching word!';
+      }
+    }
+  </script>
+</head>
+<body>
+  <button id="word-button" onclick="fetchRandomWord()">
+    <div id="upside-down-word" class="upside-down">Click to Get a Word</div>
+    <div id="regular-word" class="regular">Click to Get a Word</div>
+    <div id="left-word" class="left">Click to Get a Word</div>
+    <div id="right-word" class="right">Click to Get a Word</div>
+  </button>
+</body>
+</html>
